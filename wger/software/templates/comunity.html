@@ -1,0 +1,833 @@
+{% extends "template_features.html" %}
+{% load i18n static wger_extras crispy_forms_tags %}
+
+{% block opengraph %}
+    {{ block.super }}
+    <meta property="og:title" content="ISO Metrick Method - Community">
+    <meta property="og:description" content="Join our global community of facial fitness enthusiasts">
+{% endblock %}
+
+{% block opengraphimages %}
+    <meta property="og:image" content="{% static 'images/ISO Metrick Method Home Page.jpg' %}">
+{% endblock %}
+
+{% block template %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        color: #333;
+        line-height: 1.6;
+    }
+    
+    /* Header */
+    .iso-header {
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 15px 0;
+    }
+    
+    .iso-navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+    
+    .iso-logo {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1a1a1a;
+        text-decoration: none;
+    }
+    
+    .iso-nav-links {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+        align-items: center;
+    }
+    
+    .iso-nav-links a {
+        color: #666;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+    
+    .iso-nav-links a:hover,
+    .iso-nav-links a.active {
+        color: #1a1a1a;
+    }
+    
+    .iso-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    
+    .iso-auth-buttons {
+        display: flex;
+        gap: 15px;
+    }
+    
+    .iso-btn-login,
+    .iso-btn-signup {
+        color: #666;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+    
+    .iso-btn-login:hover,
+    .iso-btn-signup:hover {
+        color: #1a1a1a;
+    }
+    
+    .iso-contact-info {
+        font-size: 13px;
+        color: #0066cc;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+    }
+    
+    /* Hero Section */
+    .community-hero {
+        background: #ffffff;
+        padding: 80px 40px;
+        text-align: center;
+    }
+    
+    .community-hero h1 {
+        font-size: 48px;
+        font-weight: 400;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+    }
+    
+    .community-hero h1 .bold {
+        font-weight: 700;
+    }
+    
+    .community-hero h2 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 40px;
+    }
+    
+    .community-hero p {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 20px;
+    }
+    
+    /* Community Members Grid */
+    .community-members {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 40px 80px;
+    }
+    
+    .members-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+    
+    .member-card {
+        text-align: center;
+    }
+    
+    .member-image {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 15px;
+        background: #f0f0f0;
+    }
+    
+    .member-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .member-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+    
+    /* Large Community Image */
+    .large-community-image {
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #f0f0f0;
+    }
+    
+    .large-community-image img {
+        width: 100%;
+        height: auto;
+    }
+    
+    .community-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+        text-align: center;
+        margin-top: 15px;
+    }
+    
+    /* Inside Community Section */
+    .inside-community {
+        background: linear-gradient(135deg, #4da6ff 0%, #0066cc 100%);
+        padding: 60px 40px;
+        margin: 80px 0;
+    }
+    
+    .inside-community-container {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+        color: #ffffff;
+    }
+    
+    .inside-community h3 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+    
+    .inside-community ul {
+        list-style: none;
+        padding: 0;
+        text-align: left;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .inside-community li {
+        font-size: 15px;
+        margin-bottom: 15px;
+        padding-left: 30px;
+        position: relative;
+        line-height: 1.6;
+    }
+    
+    .inside-community li:before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        font-size: 24px;
+        line-height: 1;
+    }
+    
+    /* Stats Section */
+    .community-stats {
+        text-align: center;
+        padding: 40px 40px 80px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .stats-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 60px;
+        font-size: 16px;
+        color: #333;
+    }
+    
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .stat-indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+    }
+    
+    .stat-indicator.online {
+        background: #00ff00;
+    }
+    
+    .stat-indicator.offline {
+        background: #333;
+    }
+    
+    .stat-number {
+        font-weight: 700;
+    }
+    
+    /* Signup Section */
+    .community-signup {
+        background: #ffffff;
+        padding: 80px 40px;
+    }
+    
+    .signup-container {
+        max-width: 600px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    .signup-container h3 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+    }
+    
+    .signup-container h3 .bold {
+        font-weight: 700;
+    }
+    
+    .signup-container p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 40px;
+        line-height: 1.8;
+    }
+    
+    .signup-form {
+        background: #f8f9fa;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+        text-align: left;
+    }
+    
+    .form-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+    }
+    
+    .form-group input {
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 14px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background: #ffffff;
+    }
+    
+    .dob-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .form-terms {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+    
+    .form-terms a {
+        color: #0066cc;
+        text-decoration: none;
+    }
+    
+    .signup-btn {
+        background: #0066cc;
+        color: #ffffff;
+        padding: 14px 40px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s;
+    }
+    
+    .signup-btn:hover {
+        background: #0052a3;
+    }
+    
+    .login-link {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #666;
+    }
+    
+    .login-link a {
+        color: #0066cc;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+    /* Device Cost Section */
+    .device-cost-section {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        padding: 80px 40px;
+        margin: 0;
+    }
+    
+    .device-cost-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 60px;
+    }
+    
+    .device-cost-content {
+        flex: 1;
+    }
+    
+    .device-cost-content h3 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #1a1a1a;
+        margin-bottom: 25px;
+    }
+    
+    .device-cost-content h3 .bold {
+        font-weight: 700;
+    }
+    
+    .device-cost-content p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+    
+    .device-cost-btn {
+        background: #0066cc;
+        color: #ffffff;
+        padding: 14px 35px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s;
+    }
+    
+    .device-cost-btn:hover {
+        background: #0052a3;
+        color: #ffffff;
+    }
+    
+    .device-cost-image {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .device-cost-image img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+      /* Footer */
+        footer {
+            background-color: #0A1628;
+            color: white;
+            padding: 60px 20px 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.2fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        /* Column 1 - Brand */
+        .footer-brand h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand .logo-bold {
+            font-weight: 700;
+        }
+
+        .footer-brand .tagline {
+            color: #8B9DB8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Column 2 - Navigation */
+        .footer-nav h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav a {
+            display: block;
+            color: #8B9DB8;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: white;
+        }
+
+        /* Column 3 - Contact */
+        .footer-contact h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact p {
+            color: #8B9DB8;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .footer-contact .phone,
+        .footer-contact .email {
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .provider-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .provider-link:hover {
+            opacity: 0.8;
+        }
+
+        .provider-link::before {
+            content: '📍';
+            font-size: 16px;
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #8B9DB8;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .blue-section h2 {
+                font-size: 24px;
+            }
+        }
+</style>
+
+<!-- Header -->
+<header class="iso-header">
+    <nav class="iso-navbar">
+        <a href="{% url 'core:index' %}" class="iso-logo">ISO Metrik Device</a>
+        
+        <ul class="iso-nav-links">
+            <li><a href="{% url 'core:index' %}">Home</a></li>
+            <li><a href="{% url 'software:features' %}">Features</a></li>
+            <li><a href="{% url 'exercise:exercise:overview' %}">Exercises</a></li>
+            <li><a href="{% url 'software:download' %}">Mobile App</a></li>
+            <li><a href="{% url 'software:pricing' %}">Pricing</a></li>
+            <li><a href="#">Coaching</a></li>
+            <li><a href="{% url 'software:comunity' %}" class="active">Community</a></li>
+        </ul>
+        
+        <div class="iso-nav-right">
+            <div class="iso-auth-buttons">
+                <a href="{% url 'core:user:login' %}" class="iso-btn-login">Login</a>
+                <a href="{% url 'core:user:registration' %}" class="iso-btn-signup">Sign Up</a>
+            </div>
+            <div class="iso-contact-info">
+                <span>📞 Call Now at 1 (800) 555-222</span>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="community-hero">
+    <h1>Join the <span class="bold">ISO Metrik Method</span></h1>
+    <h2>Global Community</h2>
+    <p>Connect. Collaborate. Grow</p>
+</section>
+
+<!-- Community Members Grid -->
+<section class="community-members">
+    <div class="members-grid">
+        <div class="member-card">
+            <div class="member-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Home Maker">
+            </div>
+            <div class="member-title">Home Maker</div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Provider">
+            </div>
+            <div class="member-title">Provider</div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Pilate Instructor">
+            </div>
+            <div class="member-title">Pilate Instructor</div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Pilate Instructor">
+            </div>
+            <div class="member-title">Pilate Instructor</div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Business Woman">
+            </div>
+            <div class="member-title">Business Woman</div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Estheticians">
+            </div>
+            <div class="member-title">Estheticians</div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Trainer">
+            </div>
+            <div class="member-title">Trainer</div>
+        </div>
+        
+        <div class="member-card">
+            <div class="member-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Yoga Instructor">
+            </div>
+            <div class="member-title">Yoga Instructor</div>
+        </div>
+        
+        <div class="member-card" style="grid-column: span 2;">
+            <div class="large-community-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="The Global Community">
+            </div>
+            <div class="community-label">The Global Community</div>
+        </div>
+    </div>
+</section>
+
+<!-- Inside the Community Section -->
+<section class="inside-community">
+    <div class="inside-community-container">
+        <h3>Inside the Community</h3>
+        <ul>
+            <li>Access exclusive provider and trainer channels</li>
+            <li>Share facial fitness results and best practices</li>
+            <li>Attend live coaching and wellness events</li>
+            <li>Collaborate directly with ISO Metrik experts</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Community Stats -->
+<section class="community-stats">
+    <div class="stats-row">
+        <div class="stat-item">
+            <div class="stat-indicator online"></div>
+            <span><span class="stat-number">15,149</span> Online</span>
+        </div>
+        <div class="stat-item">
+            <div class="stat-indicator offline"></div>
+            <span><span class="stat-number">143,674</span> Members</span>
+        </div>
+    </div>
+</section>
+
+<!-- Signup Section -->
+<section class="community-signup">
+    <div class="signup-container">
+        <h3>Sign Up for the <span class="bold">Global Community</span></h3>
+        <p>Start your journey today - meet others transforming lives with ISO Metrik Method</p>
+        
+        <form class="signup-form" method="post" action="{% url 'core:user:registration' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="display_name">Display Name</label>
+                <input type="text" id="display_name" name="display_name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <div class="dob-fields">
+                    <input type="text" name="birth_month" placeholder="Month" required>
+                    <input type="text" name="birth_day" placeholder="Day" required>
+                    <input type="text" name="birth_year" placeholder="Year" required>
+                </div>
+            </div>
+            
+            <p class="form-terms">
+                By clicking "Create Account" you agree to Discord's <a href="#">Terms of Service</a> 
+                and have read the <a href="#">Privacy Policy</a>.
+            </p>
+            
+            <button type="submit" class="signup-btn">Create an Account</button>
+            
+            <p class="login-link">
+                Already have an account? <a href="{% url 'core:user:login' %}">Log In</a>
+            </p>
+        </form>
+    </div>
+</section>
+
+<!-- Device Cost Section -->
+<section class="device-cost-section">
+    <div class="device-cost-container">
+        <div class="device-cost-content">
+            <h3>How Much Does The <span class="bold">ISO Device Cost?</span></h3>
+            <p>
+                The ISO Metrik Device program is available for $500 down and $167 per month. This comprehensive plan 
+                includes a full facial analysis, blood test, and either a CT or DEXA scan to assess bone and muscle structure. 
+                Alternatively, you can purchase the device outright for $699 and design your own personalized program.
+            </p>
+            <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:user:registration' %}{% endif %}" 
+               class="device-cost-btn">Order Now</a>
+        </div>
+        <div class="device-cost-image">
+            <img src="{% static 'images/ISO Metrick Method Home Page.jpg' %}" alt="ISO Device">
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <h2><span class="logo-bold">isa</span> metrik</h2>
+                    <p class="tagline">
+                        Revolutionary<br>
+                        Non-surgical Facial Device
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="Instagram">i</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                    </div>
+                </div>
+
+                <!-- Navigation Column -->
+                <div class="footer-nav">
+                    <h5>Navigation</h5>
+                    <a href="#">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Blog</a>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="footer-contact">
+                    <h5>Contact Us</h5>
+                    <p>Phone:</p>
+                    <p class="phone">1 (800) 555-222</p>
+                    
+                    <p>Email:</p>
+                    <p class="email">info@isometrik.com</p>
+                    
+                    <a href="#" class="provider-link">Find a Local Provider</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>COPYRIGHT © ISO METRIK 2022. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+{% endblock %}

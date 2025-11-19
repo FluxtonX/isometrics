@@ -1,0 +1,857 @@
+{% extends "template_features.html" %}
+{% load i18n static wger_extras crispy_forms_tags %}
+
+{% block opengraph %}
+    {{ block.super }}
+    <meta property="og:title" content="ISO Metrick Method - Pricing">
+    <meta property="og:description" content="Choose Your Facial Fitness Plan. Affordable pricing for everyone">
+{% endblock %}
+
+{% block opengraphimages %}
+    <meta property="og:image" content="{% static 'images/ISO Metrick Method Home Page.jpg' %}">
+{% endblock %}
+
+{% block template %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        color: #333;
+        line-height: 1.6;
+    }
+    
+    /* Header */
+    .iso-header {
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 15px 0;
+    }
+    
+    .iso-navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+    
+    .iso-logo {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1a1a1a;
+        text-decoration: none;
+    }
+    
+    .iso-nav-links {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+        align-items: center;
+    }
+    
+    .iso-nav-links a {
+        color: #666;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+    
+    .iso-nav-links a:hover,
+    .iso-nav-links a.active {
+        color: #1a1a1a;
+    }
+    
+    .iso-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    
+    .iso-auth-buttons {
+        display: flex;
+        gap: 15px;
+    }
+    
+    .iso-btn-login,
+    .iso-btn-signup {
+        color: #666;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+    
+    .iso-btn-login:hover,
+    .iso-btn-signup:hover {
+        color: #1a1a1a;
+    }
+    
+    .iso-contact-info {
+        font-size: 13px;
+        color: #0066cc;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+    }
+    
+    /* Pricing Hero Section */
+    .pricing-hero {
+        background: #ffffff;
+        padding: 80px 40px 60px;
+        text-align: center;
+    }
+    
+    .pricing-hero h1 {
+        font-size: 48px;
+        font-weight: 400;
+        color: #1a1a1a;
+        margin-bottom: 15px;
+    }
+    
+    .pricing-hero h1 .bold {
+        font-weight: 700;
+    }
+    
+    .pricing-hero h2 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #1a1a1a;
+        margin-bottom: 30px;
+    }
+    
+    .pricing-hero h2 .bold {
+        font-weight: 700;
+    }
+    
+    .pricing-hero p {
+        font-size: 14px;
+        color: #666;
+        max-width: 800px;
+        margin: 0 auto 20px;
+        line-height: 1.8;
+    }
+    
+    .pricing-hero .free-app {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    /* Pricing Cards */
+    .pricing-cards {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 60px 40px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+    
+    .pricing-card {
+        background: #ffffff;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 40px 30px;
+        text-align: center;
+        transition: all 0.3s;
+    }
+    
+    .pricing-card:hover {
+        border-color: #0066cc;
+        box-shadow: 0 10px 40px rgba(0,102,204,0.15);
+        transform: translateY(-5px);
+    }
+    
+    .pricing-card h3 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+    }
+    
+    .pricing-card h4 {
+        font-size: 18px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 20px;
+    }
+    
+    .pricing-card .price {
+        font-size: 56px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+    }
+    
+    .pricing-card .price-desc {
+        font-size: 16px;
+        font-weight: 500;
+        color: #666;
+        margin-bottom: 30px;
+    }
+    
+    .pricing-card .includes {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+        text-align: left;
+    }
+    
+    .pricing-features {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 30px;
+        text-align: left;
+    }
+    
+    .pricing-features li {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 12px;
+        padding-left: 25px;
+        position: relative;
+        line-height: 1.6;
+    }
+    
+    .pricing-features li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #0066cc;
+        font-weight: bold;
+        font-size: 16px;
+    }
+    
+    .pricing-btn {
+        background: #0066cc;
+        color: #ffffff;
+        padding: 14px 40px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        width: 100%;
+        transition: all 0.3s;
+    }
+    
+    .pricing-btn:hover {
+        background: #0052a3;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+    
+    /* Partnership Section */
+    .partnership-section {
+        background: #f8f9fa;
+        padding: 60px 40px;
+        text-align: center;
+    }
+    
+    .partnership-section h3 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+    }
+    
+    .partnership-section p {
+        font-size: 14px;
+        color: #666;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+    
+    .partnership-section a {
+        color: #0066cc;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+     /* Blue Section */
+        .blue-section {
+            background: linear-gradient(135deg, #5BA3E8 0%, #3D7EC7 100%);
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blue-section::before {
+            content: '';
+            position: absolute;
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            height: 200px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            opacity: 0.3;
+        }
+
+        .blue-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .blue-section h2 {
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .blue-section p {
+            color: white;
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0A1628;
+            color: white;
+            padding: 60px 20px 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.2fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        /* Column 1 - Brand */
+        .footer-brand h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand .logo-bold {
+            font-weight: 700;
+        }
+
+        .footer-brand .tagline {
+            color: #8B9DB8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Column 2 - Navigation */
+        .footer-nav h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav a {
+            display: block;
+            color: #8B9DB8;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: white;
+        }
+
+        /* Column 3 - Contact */
+        .footer-contact h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact p {
+            color: #8B9DB8;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .footer-contact .phone,
+        .footer-contact .email {
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .provider-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .provider-link:hover {
+            opacity: 0.8;
+        }
+
+        .provider-link::before {
+            content: '📍';
+            font-size: 16px;
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #8B9DB8;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .blue-section h2 {
+                font-size: 24px;
+            }
+        }
+
+
+          /* Device Cost Section */
+    .device-cost-section {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        padding: 80px 40px;
+        margin: 0;
+    }
+    
+    .device-cost-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 60px;
+    }
+    
+    .device-cost-content {
+        flex: 1;
+    }
+    
+    .device-cost-content h3 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #1a1a1a;
+        margin-bottom: 25px;
+    }
+    
+    .device-cost-content h3 .bold {
+        font-weight: 700;
+    }
+    
+    .device-cost-content p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+    
+    .device-cost-btn {
+        background: #0066cc;
+        color: #ffffff;
+        padding: 14px 35px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s;
+    }
+    
+    .device-cost-btn:hover {
+        background: #0052a3;
+        color: #ffffff;
+    }
+    
+    .device-cost-image {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .device-cost-image img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+      /* Footer */
+        footer {
+            background-color: #0A1628;
+            color: white;
+            padding: 60px 20px 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.2fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        /* Column 1 - Brand */
+        .footer-brand h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand .logo-bold {
+            font-weight: 700;
+        }
+
+        .footer-brand .tagline {
+            color: #8B9DB8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Column 2 - Navigation */
+        .footer-nav h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav a {
+            display: block;
+            color: #8B9DB8;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: white;
+        }
+
+        /* Column 3 - Contact */
+        .footer-contact h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact p {
+            color: #8B9DB8;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .footer-contact .phone,
+        .footer-contact .email {
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .provider-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .provider-link:hover {
+            opacity: 0.8;
+        }
+
+        .provider-link::before {
+            content: '📍';
+            font-size: 16px;
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #8B9DB8;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .blue-section h2 {
+                font-size: 24px;
+            }
+        }
+</style>
+
+<!-- Header -->
+<header class="iso-header">
+    <nav class="iso-navbar">
+        <a href="{% url 'core:index' %}" class="iso-logo">ISO Metrik Device</a>
+        
+        <ul class="iso-nav-links">
+            <li><a href="{% url 'core:index' %}">Home</a></li>
+            <li><a href="{% url 'software:features' %}">Features</a></li>
+            <li><a href="{% url 'exercise:exercise:overview' %}">Exercises</a></li>
+            <li><a href="{% url 'software:download' %}">Mobile App</a></li>
+            <li><a href="{% url 'software:pricing' %}" class="active">Pricing</a></li>
+            <li><a href="#">Coaching</a></li>
+            <li><a href="{% url 'software:comunity' %}">Community</a></li>
+        </ul>
+        
+        <div class="iso-nav-right">
+            <div class="iso-auth-buttons">
+                <a href="{% url 'core:user:login' %}" class="iso-btn-login">Login</a>
+                <a href="{% url 'core:user:registration' %}" class="iso-btn-signup">Sign Up</a>
+            </div>
+            <div class="iso-contact-info">
+                <span>📞 Call Now at 1 (800) 555-222</span>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Pricing Hero -->
+<section class="pricing-hero">
+    <h1>ISO Metrik Device <span class="bold">Pricing</span></h1>
+    <h2>Your Facial Fitness <span class="bold">Journey Starts Here</span></h2>
+    <p>
+        Choose the plan that fits your lifestyle. The ISO Metrik Method App is 
+        <span class="free-app">completely FREE to download</span> — your investment is in the device that powers 
+        real facial transformation.
+    </p>
+</section>
+
+<!-- Pricing Cards -->
+<section class="pricing-cards">
+    <!-- Card 1: Free App -->
+    <div class="pricing-card">
+        <h3>ISO Metrik</h3>
+        <h4>Method App</h4>
+        <div class="price">$0</div>
+        <div class="price-desc">Free Forever</div>
+        <p class="includes">Includes:</p>
+        <ul class="pricing-features">
+            <li>Track Progress & Facial Symmetrex Analytics</li>
+            <li>Access Exercise Library</li>
+            <li>Log Daily Workouts</li>
+            <li>Connect to Your Clinic or Provider</li>
+        </ul>
+        <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:user:registration' %}{% endif %}" 
+           class="pricing-btn">Get Started</a>
+    </div>
+    
+    <!-- Card 2: Device Only -->
+    <div class="pricing-card">
+        <h3>Option 2</h3>
+        <h4>Device Only</h4>
+        <div class="price">$799</div>
+        <div class="price-desc">One-Time Purchase</div>
+        <p class="includes">Includes:</p>
+        <ul class="pricing-features">
+            <li>ISO Metrik Device</li>
+            <li>App Access for Manual Program Creation</li>
+            <li>Access Exercise Library</li>
+            <li>Upgrade Anytime to the Complete Package</li>
+        </ul>
+        <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:user:registration' %}{% endif %}" 
+           class="pricing-btn">Get Started</a>
+    </div>
+    
+    <!-- Card 3: Signature Plan -->
+    <div class="pricing-card">
+        <h3>Option 3</h3>
+        <h4>The Signature Plan</h4>
+        <div class="price">$500 Down</div>
+        <div class="price-desc">$167/Month</div>
+        <p class="includes">Includes:</p>
+        <ul class="pricing-features">
+            <li>ISO Metrik Device</li>
+            <li>Facial Analysis</li>
+            <li>Blood Test</li>
+            <li>DEXA/CT Scan</li>
+            <li>Treatment Plan</li>
+            <li>Coaching</li>
+        </ul>
+        <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:user:registration' %}{% endif %}" 
+           class="pricing-btn">Get Started</a>
+    </div>
+</section>
+
+<!-- Partnership Section -->
+<section class="partnership-section">
+    <h3>Need a Clinic Partnership or Bulk Pricing?</h3>
+    <p>
+        SFor spas, med-spas, or provider integration, contact 
+        <a href="mailto:sales@isometrik.com">sales@isometrik.com</a> for 
+        wholesale and enterprise pricing.
+    </p>
+</section>
+
+<!-- Device Cost Section -->
+  <
+
+    <section class="device-cost-section">
+    <div class="device-cost-container">
+        <div class="device-cost-content">
+            <h3>How Much Does The <span class="bold">ISO Device Cost?</span></h3>
+            <p>
+                The ISO Metrik Device program is available for $500 down and $167 per month. This comprehensive plan 
+                includes a full facial analysis, blood test, and either a CT or DEXA scan to assess bone and muscle structure. 
+                Alternatively, you can purchase the device outright for $699 and design your own personalized program.
+            </p>
+            <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:user:registration' %}{% endif %}" 
+               class="device-cost-btn">Order Now</a>
+        </div>
+        <div class="device-cost-image">
+            <img src="{% static 'images/ISO Metrick Method Home Page.jpg' %}" alt="ISO Device">
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <h2><span class="logo-bold">isa</span> metrik</h2>
+                    <p class="tagline">
+                        Revolutionary<br>
+                        Non-surgical Facial Device
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="Instagram">i</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                    </div>
+                </div>
+
+                <!-- Navigation Column -->
+                <div class="footer-nav">
+                    <h5>Navigation</h5>
+                    <a href="#">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Blog</a>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="footer-contact">
+                    <h5>Contact Us</h5>
+                    <p>Phone:</p>
+                    <p class="phone">1 (800) 555-222</p>
+                    
+                    <p>Email:</p>
+                    <p class="email">info@isometrik.com</p>
+                    
+                    <a href="#" class="provider-link">Find a Local Provider</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>COPYRIGHT © ISO METRIK 2022. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+{% endblock %}

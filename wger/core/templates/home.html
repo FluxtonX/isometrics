@@ -1,0 +1,1746 @@
+{% extends "template_features.html" %}
+{% load i18n static wger_extras crispy_forms_tags %}
+
+{% block opengraph %}
+    {{ block.super }}
+    <meta property="og:title" content="ISO Metrick Method - Home">
+    <meta property="og:description" content="Log Facial Workouts. LIFT. TONE. DEFINE. Stay Motivated with ISO Metrick Method">
+{% endblock %}
+
+{% block opengraphimages %}
+    <meta property="og:image" content="{% static 'images/ISO Metrick Method Home Page.jpg' %}">
+{% endblock %}
+
+{% block template %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        color: #333;
+        line-height: 1.6;
+    }
+    
+    /* Header */
+    .iso-header {
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 15px 0;
+    }
+    
+    .iso-navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+    
+    .iso-logo {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1a1a1a;
+        text-decoration: none;
+    }
+    
+    .iso-nav-links {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+        align-items: center;
+    }
+    
+    .iso-nav-links a {
+        color: #666;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+    
+    .iso-nav-links a:hover,
+    .iso-nav-links a.active {
+        color: #1a1a1a;
+    }
+    
+    .iso-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    
+    .iso-auth-buttons {
+        display: flex;
+        gap: 15px;
+    }
+    
+    .iso-btn-login,
+    .iso-btn-signup {
+        color: #666;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+    
+    .iso-btn-login:hover,
+    .iso-btn-signup:hover {
+        color: #1a1a1a;
+    }
+    
+    .iso-contact-info {
+        font-size: 13px;
+        color: #0066cc;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+    }
+    
+    /* Hero Section - Image 1 (one) */
+    .iso-hero {
+        background: #ffffff;
+        padding: 80px 40px;
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+    }
+    
+    .iso-hero-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+    }
+    
+    .iso-hero-text h1 {
+        font-size: 48px;
+        font-weight: 400;
+        line-height: 1.2;
+        color: #666;
+        margin-bottom: 10px;
+    }
+    
+    .iso-hero-text h1 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-hero-text .subtitle {
+        font-size: 48px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+        letter-spacing: 3px;
+    }
+    
+    .iso-hero-text .tagline {
+        font-size: 28px;
+        color: #1a1a1a;
+        margin-bottom: 30px;
+        font-weight: 700;
+    }
+    
+    .iso-hero-desc {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        max-width: 550px;
+    }
+    
+    .iso-cta-btn {
+        background: #0066cc;
+        color: #ffffff;
+        padding: 14px 35px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s;
+    }
+    
+    .iso-cta-btn:hover {
+        background: #0052a3;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+    
+    .iso-phone-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 600px;
+    }
+    
+    .iso-phone-main {
+        width: 300px;
+        height: auto;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        border-radius: 30px;
+        z-index: 2;
+        position: relative;
+    }
+    
+    .iso-phone-overlay {
+        position: absolute;
+        width: 300px;
+        height: auto;
+        right: 0;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        border-radius: 30px;
+        transform: translateX(50px) rotate(-5deg);
+        opacity: 0.9;
+    }
+    
+    /* Device Benefits Section - Image 2 (two) */
+    .iso-device-banner {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        padding: 80px 40px;
+        text-align: center;
+    }
+    
+    .iso-device-banner-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .iso-device-banner h2 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 20px;
+    }
+    
+    .iso-device-banner h2 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-device-banner p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 40px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .iso-device-banner img {
+        max-width: 600px;
+        width: 100%;
+        height: auto;
+    }
+    
+    /* Reversing Time Section - Image 3 (three) */
+    .iso-reversing {
+        background: #ffffff;
+        padding: 100px 40px;
+    }
+    
+    .iso-reversing-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .iso-reversing h2 {
+        font-size: 42px;
+        font-weight: 400;
+        text-align: center;
+        color: #666;
+        margin-bottom: 60px;
+    }
+    
+    .iso-reversing h2 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-sculpt-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+    }
+    
+    .iso-sculpt-content h3 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 10px;
+        line-height: 1.3;
+    }
+    
+    .iso-sculpt-content h3 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-sculpt-content h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-top: 30px;
+        margin-bottom: 20px;
+    }
+    
+    .iso-sculpt-content ul {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .iso-sculpt-content li {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 12px;
+        padding-left: 25px;
+        position: relative;
+        line-height: 1.7;
+    }
+    
+    .iso-sculpt-content li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #0066cc;
+        font-weight: bold;
+    }
+    
+    .iso-sculpt-btn {
+        background: #0066cc;
+        color: #ffffff;
+        padding: 12px 30px;
+        font-size: 13px;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 25px;
+    }
+    
+    .iso-sculpt-image {
+        text-align: center;
+    }
+    
+    .iso-sculpt-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    /* Why Facial Section - Image 4 (four) */
+    .iso-why-facial {
+        background: #f8f9fa;
+        padding: 100px 40px;
+    }
+    
+    .iso-why-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .iso-why-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+    
+    .iso-why-header h2 {
+        font-size: 42px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 20px;
+        line-height: 1.3;
+    }
+    
+    .iso-why-header h2 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-decay-section h3 {
+        font-size: 32px;
+        font-weight: 400;
+        color: #666;
+        text-align: center;
+        margin-bottom: 60px;
+    }
+    
+    .iso-decay-section h3 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-features-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+    }
+    
+    .iso-feature-image {
+        text-align: center;
+    }
+    
+    .iso-feature-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .iso-feature-list {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .iso-feature-item h4 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .iso-feature-item h4:before {
+        content: "●";
+        color: #0066cc;
+        font-size: 12px;
+    }
+    
+    .iso-feature-item p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.8;
+        padding-left: 22px;
+    }
+    
+    /* Device Benefits - Image 5 (five) */
+    .iso-benefits {
+        background: #ffffff;
+        padding: 100px 40px;
+    }
+    
+    .iso-benefits-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .iso-benefits h2 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #1a1a1a;
+        text-align: center;
+        margin-bottom: 80px;
+    }
+    
+    .iso-benefit-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+        margin-bottom: 80px;
+    }
+    
+    .iso-benefit-content h3 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 25px;
+    }
+    
+    .iso-benefit-content ul {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .iso-benefit-content li {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 12px;
+        padding-left: 25px;
+        position: relative;
+        line-height: 1.7;
+    }
+    
+    .iso-benefit-content li:before {
+        content: "●";
+        position: absolute;
+        left: 0;
+        color: #0066cc;
+        font-size: 10px;
+    }
+    
+    .iso-benefit-image {
+        text-align: center;
+    }
+    
+    .iso-benefit-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 15px;
+    }
+    
+    /* Test Cases Section - Image 6 (six) */
+    .iso-test-cases {
+        background: #f8f9fa;
+        padding: 100px 40px;
+        text-align: center;
+    }
+    
+    .iso-test-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .iso-test-header h2 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 15px;
+    }
+    
+    .iso-test-header h2 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-test-header p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 50px;
+    }
+    
+    .iso-test-carousel {
+        margin: 50px 0;
+    }
+    
+    .iso-test-carousel img {
+        max-width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .iso-treatment-section {
+        margin-top: 80px;
+    }
+    
+    .iso-treatment-section h3 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 50px;
+    }
+    
+    .iso-treatment-section h3 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-treatment-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+        margin-bottom: 50px;
+    }
+    
+    .iso-treatment-card {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+    
+    .iso-treatment-card h4 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 15px;
+    }
+    
+    .iso-treatment-card p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.7;
+    }
+    
+    .iso-try-btn {
+        background: #1a1a1a;
+        color: #ffffff;
+        padding: 14px 40px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 40px;
+    }
+    
+    /* Welcome Future Section - Image 7 (seven) */
+    .iso-welcome-future {
+        background: #ffffff;
+        padding: 100px 40px;
+    }
+    
+    .iso-welcome-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    .iso-welcome-container h2 {
+        font-size: 42px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 25px;
+        line-height: 1.3;
+    }
+    
+    .iso-welcome-container h2 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-welcome-container p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.8;
+        max-width: 900px;
+        margin: 0 auto 50px;
+    }
+    
+    .iso-welcome-container img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    /* Process Section - Image 8 (eight) */
+    .iso-process {
+        background: #f0f4f8;
+        padding: 100px 40px;
+    }
+    
+    .iso-process-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    .iso-process h2 {
+        font-size: 42px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 20px;
+    }
+    
+    .iso-process h2 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-process-subtitle {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 60px;
+    }
+    
+    .iso-process-flow {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+        margin-bottom: 50px;
+    }
+    
+    .iso-process-step {
+        background: #0066cc;
+        color: #ffffff;
+        padding: 40px 30px;
+        border-radius: 10px;
+        text-align: center;
+    }
+    
+    .iso-process-step h4 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+    
+    .iso-process-step p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+    
+    .iso-journey-btn {
+        background: #0066cc;
+        color: #ffffff;
+        padding: 14px 40px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    /* Solution Section - Image 9 (nine) */
+    .iso-solution {
+        background: #ffffff;
+        padding: 100px 40px;
+        text-align: center;
+    }
+    
+    .iso-solution-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .iso-solution h2 {
+        font-size: 42px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 25px;
+    }
+    
+    .iso-solution h2 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-solution-text {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.8;
+        max-width: 900px;
+        margin: 0 auto 50px;
+    }
+    
+    .iso-solution-device {
+        margin: 60px 0;
+    }
+    
+    .iso-solution-device img {
+        max-width: 500px;
+        width: 100%;
+        height: auto;
+    }
+    
+    .iso-testimonials h3 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 50px;
+    }
+    
+    .iso-testimonials h3 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-top: 40px;
+    }
+    
+    .iso-testimonial-card {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 10px;
+        text-align: left;
+    }
+    
+    .iso-testimonial-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .iso-testimonial-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #ddd;
+    }
+    
+    .iso-testimonial-info h5 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 3px;
+    }
+    
+    .iso-testimonial-rating {
+        color: #ffa500;
+        font-size: 12px;
+    }
+    
+    .iso-testimonial-card p {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.7;
+    }
+    
+    /* Meals Section - Image 10 (ten) */
+    .iso-meals {
+        background: #f8f9fa;
+        padding: 100px 40px;
+    }
+    
+    .iso-meals-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .iso-meals-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+        margin-bottom: 80px;
+    }
+    
+    .iso-meals-content h3 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 20px;
+        line-height: 1.3;
+    }
+    
+    .iso-meals-content h3 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-meals-content p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 15px;
+    }
+    
+    .iso-meals-image {
+        text-align: center;
+    }
+    
+    .iso-meals-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .iso-progress-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+    }
+    
+    .iso-progress-content h3 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 20px;
+        line-height: 1.3;
+    }
+    
+    .iso-progress-content h3 .bold {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .iso-progress-content ul {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .iso-progress-content li {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 12px;
+        padding-left: 25px;
+        position: relative;
+        line-height: 1.7;
+    }
+    
+    .iso-progress-content li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #0066cc;
+        font-weight: bold;
+    }
+    
+    /* Footer CTA */
+    .iso-footer-cta {
+        background: linear-gradient(135deg, #4da6ff 0%, #0066cc 100%);
+        padding: 80px 40px;
+    }
+    
+    .iso-footer-cta-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    .iso-footer-cta-content h3 {
+        font-size: 42px;
+        font-weight: 400;
+        color: #ffffff;
+        margin-bottom: 20px;
+        line-height: 1.3;
+    }
+    
+    .iso-footer-cta-content h3 .bold {
+        font-weight: 700;
+    }
+    
+    .iso-footer-cta-content p {
+        font-size: 16px;
+        color: #ffffff;
+        opacity: 0.95;
+        line-height: 1.7;
+        margin-bottom: 35px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .iso-footer-cta-btn {
+        background: #ffffff;
+        color: #0066cc;
+        padding: 14px 40px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    /* Footer */
+    .iso-footer {
+        background: #1a1a1a;
+        color: #ffffff;
+        padding: 60px 40px 30px;
+    }
+    
+    .iso-footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .iso-footer-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+    
+    .iso-footer-col h5 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #ffffff;
+    }
+    
+    .iso-footer-col p,
+    .iso-footer-col a {
+        color: #999;
+        text-decoration: none;
+        font-size: 14px;
+        line-height: 2;
+        display: block;
+    }
+    
+    .iso-footer-col a:hover {
+        color: #ffffff;
+    }
+    
+    .iso-footer-social {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+    
+    .iso-footer-social a {
+        color: #999;
+        font-size: 20px;
+    }
+    
+    .iso-footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid #333;
+        color: #999;
+        font-size: 13px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .iso-hero-container,
+        .iso-sculpt-section,
+        .iso-features-grid,
+        .iso-meals-grid,
+        .iso-progress-grid,
+        .iso-benefit-section {
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+        
+        .iso-treatment-grid,
+        .iso-testimonial-grid,
+        .iso-process-flow {
+            grid-template-columns: 1fr;
+        }
+        
+        .iso-footer-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .iso-navbar {
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .iso-nav-links {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .iso-hero-text h1,
+        .iso-hero-text .subtitle {
+            font-size: 32px;
+        }
+        
+        .iso-phone-wrapper {
+            height: 400px;
+        }
+        
+        .iso-phone-main,
+        .iso-phone-overlay {
+            width: 200px;
+        }
+        
+        .iso-footer-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .iso-section-title,
+        .iso-why-header h2,
+        .iso-reversing h2 {
+            font-size: 28px;
+        }
+    }
+
+     /* Device Cost Section */
+    .device-cost-section {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        padding: 80px 40px;
+        margin: 0;
+    }
+    
+    .device-cost-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 60px;
+    }
+    
+    .device-cost-content {
+        flex: 1;
+    }
+    
+    .device-cost-content h3 {
+        font-size: 36px;
+        font-weight: 400;
+        color: #1a1a1a;
+        margin-bottom: 25px;
+    }
+    
+    .device-cost-content h3 .bold {
+        font-weight: 700;
+    }
+    
+    .device-cost-content p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+    
+    .device-cost-btn {
+        background: #0066cc;
+        color: #ffffff;
+        padding: 14px 35px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s;
+    }
+    
+    .device-cost-btn:hover {
+        background: #0052a3;
+        color: #ffffff;
+    }
+    
+    .device-cost-image {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .device-cost-image img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+      /* Footer */
+        footer {
+            background-color: #0A1628;
+            color: white;
+            padding: 60px 20px 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.2fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        /* Column 1 - Brand */
+        .footer-brand h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand .logo-bold {
+            font-weight: 700;
+        }
+
+        .footer-brand .tagline {
+            color: #8B9DB8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Column 2 - Navigation */
+        .footer-nav h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav a {
+            display: block;
+            color: #8B9DB8;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: white;
+        }
+
+        /* Column 3 - Contact */
+        .footer-contact h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact p {
+            color: #8B9DB8;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .footer-contact .phone,
+        .footer-contact .email {
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .provider-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .provider-link:hover {
+            opacity: 0.8;
+        }
+
+        .provider-link::before {
+            content: '📍';
+            font-size: 16px;
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #8B9DB8;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .blue-section h2 {
+                font-size: 24px;
+            }
+        }
+</style>
+
+<!-- Header -->
+<header class="iso-header">
+    <nav class="iso-navbar">
+        <a href="{% url 'core:index' %}" class="iso-logo">ISO Metrik Device</a>
+        
+        <ul class="iso-nav-links">
+            <li><a href="{% url 'core:index' %}" class="active">Home</a></li>
+            <li><a href="{% url 'software:features' %}">Features</a></li>
+            <li><a href="{% url 'exercise:exercise:overview' %}">Exercises</a></li>
+            <li><a href="{% url 'software:download' %}">Mobile App</a></li>
+            <li><a href="{% url 'software:pricing' %}">Pricing</a></li>
+            <li><a href="#">Coaching</a></li>
+            <li><a href="{% url 'software:comunity' %}">Community</a></li>
+        </ul>
+        
+        <div class="iso-nav-right">
+            <div class="iso-auth-buttons">
+                <a href="{% url 'core:user:login' %}" class="iso-btn-login">Login</a>
+                <a href="{% url 'core:user:registration' %}" class="iso-btn-signup">Sign Up</a>
+            </div>
+            <div class="iso-contact-info">
+                <span>📞 Call Now at 1 (800) 555-222</span>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Section 1: Hero Section (Image one) -->
+<section class="iso-hero">
+    <div class="iso-hero-container">
+        <div class="iso-hero-text">
+            <h1>Log Facial <span class="bold">Workouts</span></h1>
+            <div class="subtitle">LIFT. TONE. DEFINE.</div>
+            <p class="tagline">Stay Motivated</p>
+            <p class="iso-hero-desc">
+                ISO Metrik APP will take the work out of facial workouts. Built on over 10 years of 
+                test analysis data. ISO Metrik App was designed to maximize your performance using 
+                our app and the ISO Metrik device. You'll Journey to rejuvenate performance starts here
+            </p>
+            <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:user:registration' %}{% endif %}" 
+               class="iso-cta-btn">Start Your Journey</a>
+        </div>
+        <div class="iso-phone-wrapper">
+            <img src="{% static 'images/phoneImg.jpg' %}" alt="App Screenshot 1" class="iso-phone-main">
+            <img src="{% static 'images/phoneImg.jpg' %}" alt="App Screenshot 2" class="iso-phone-overlay">
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Device Banner (Image two) -->
+<section class="iso-device-banner">
+    <div class="iso-device-banner-container">
+        <h2>How Much Does <span class="bold">The ISO Device Cost?</span></h2>
+        <p>Discover the revolutionary ISO Metrik device designed to transform your facial fitness journey</p>
+        <img src="{% static 'images/ISO Metrick Method Home Page.jpg' %}" alt="ISO Device">
+    </div>
+</section>
+
+<!-- Section 3: Reversing Time & Sculpt (Image three) -->
+<section class="iso-reversing">
+    <div class="iso-reversing-container">
+        <h2>We are Reversing <span class="bold">the Face of Time Everyday</span></h2>
+        
+        <div class="iso-sculpt-section">
+            <div class="iso-sculpt-content">
+                <h3>Sculpt Your Face. <span class="bold">Redefine a More Confident YOU.</span></h3>
+                <h4>Log Workouts</h4>
+                <ul>
+                    <li>Look younger</li>
+                    <li>Reduce wrinkles</li>
+                    <li>Tone facial muscles</li>
+                    <li>Improve skin elasticity</li>
+                    <li>Boost confidence</li>
+                    <li>Monitor and track your improvement for a stronger you</li>
+                    <li>For Everyone! Men, Women, Young, Old, and everyone in between! Try ISO Metrik app now and see the difference</li>
+                    <li>Comprehensive database of over 300+ exercises with proper Isometric techniques</li>
+                </ul>
+                <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:user:registration' %}{% endif %}" 
+                   class="iso-sculpt-btn">Get Started</a>
+            </div>
+            <div class="iso-sculpt-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Calendar View">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Why Facial Exercises (Image four) -->
+<section class="iso-why-facial">
+    <div class="iso-why-container">
+        <div class="iso-why-header">
+            <h2>Why Facial Exercises Are <span class="bold">The Best Defense in Defying Fine Lines & Wrinkles</span></h2>
+            <p>
+                When it comes to a beauty routine, cosmetics, moisturizers, and facials dominate. 
+                Many people don't know that using their face can dramatically improve signs of aging. 
+                In fact, our skin is the largest organ of our body, with skeletal muscles beneath.
+            </p>
+        </div>
+        
+        <div class="iso-decay-section">
+            <h3>Facial Bone Decay <span class="bold">Causes Facial Wrinkles</span></h3>
+            
+            <div class="iso-features-grid">
+                <div class="iso-feature-image">
+                    <img src="{% static 'images/phoneImg.jpg' %}" alt="Exercise Guidance">
+                </div>
+                <div class="iso-feature-list">
+                    <div class="iso-feature-item">
+                        <h4>Age-related Changes</h4>
+                        <p>Performing Isometric facial exercises allow to stabilize bone, 
+                        keeping the skin on our face toned and firm. As we age, the bones 
+                        that lay beneath and give our face its structure start to thin out.</p>
+                    </div>
+                    <div class="iso-feature-item">
+                        <h4>Targeted Restoration</h4>
+                        <p>When our facial bones are in a state of atrophy the result is 
+                        the skin on our face lose skin elasticity and laxity, our muscles 
+                        become weaker. Performing isometric exercises targeting those 
+                        affected areas daily for 2-4 minutes can restore your features.</p>
+                    </div>
+                    <div class="iso-feature-item">
+                        <h4>Enhanced Results</h4>
+                        <p>Performing isometric exercises stimulate facial circulation and 
+                        collagen production by adding additional tools like ISO Metrick device 
+                        helps increase 16% faster muscle hypertrophy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 5: Device Benefits (Image five) -->
+<section class="iso-benefits">
+    <div class="iso-benefits-container">
+        <h2>ISO Metrik Device Benefits</h2>
+        
+        <div class="iso-benefit-section">
+            <div class="iso-benefit-content">
+                <h3>Skin Benefits</h3>
+                <ul>
+                    <li>Promote blood circulation to skin</li>
+                    <li>Firm lax skin allowing the facial bones to look chiseled</li>
+                    <li>Improve overall skin tone and complexion</li>
+                    <li>Age gracefully with isometric exercises</li>
+                    <li>Slimmer face</li>
+                    <li>Younger you</li>
+                </ul>
+            </div>
+            <div class="iso-benefit-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Skin Benefits">
+            </div>
+        </div>
+        
+        <div class="iso-benefit-section">
+            <div class="iso-benefit-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Muscle Benefits">
+            </div>
+            <div class="iso-benefit-content">
+                <h3>Muscular Benefits</h3>
+                <ul>
+                    <li>Strengthen facial muscles. Over 47% of facial muscles</li>
+                    <li>Improve overall facial muscles mass overtime</li>
+                    <li>Tighten your facial muscles using ISO Metrik Device increases 
+                    rate of facial muscle contraction, leading to increase facial muscle 
+                    hypertrophy</li>
+                    <li>More contour look to the face</li>
+                    <li>Defined face over time</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="iso-benefit-section">
+            <div class="iso-benefit-content">
+                <h3>Bone Benefit</h3>
+                <ul>
+                    <li>Prevent age related facial bone loss</li>
+                    <li>Isometric resistance facial exercise increases bone density in 
+                    facial bones, through increase stress to the facial bone overtime</li>
+                </ul>
+            </div>
+            <div class="iso-benefit-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Bone Benefits">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 6: Test Cases (Image six) -->
+<section class="iso-test-cases">
+    <div class="iso-test-container">
+        <div class="iso-test-header">
+            <h2>Our <span class="bold">Test Cases</span></h2>
+            <p>See real results from real people who have transformed their facial appearance</p>
+        </div>
+        
+        <div class="iso-test-carousel">
+            <img src="{% static 'images/ISO Metrick Method Home Page.jpg' %}" alt="Before and After Results">
+        </div>
+        
+        <div class="iso-treatment-section">
+            <h3>How Does <span class="bold">The Treatment Work?</span></h3>
+            
+            <div class="iso-treatment-grid">
+                <div class="iso-treatment-card">
+                    <h4>Daily Routine</h4>
+                    <p>Recommended usage of 2 of ISO Metrik facial exercises sessions 
+                    per day for 2-4 minutes each session. Exercises must be done daily. 
+                    Consistency is key to see successful results. It can take anywhere 
+                    between 2-6 month to see results.</p>
+                </div>
+                <div class="iso-treatment-card">
+                    <h4>Guided Exercises</h4>
+                    <p>Follow along with our comprehensive exercise library featuring 
+                    over 300+ targeted facial exercises. Each exercise includes detailed 
+                    instructions and proper form guidance.</p>
+                </div>
+                <div class="iso-treatment-card">
+                    <h4>Track Progress</h4>
+                    <p>Monitor your transformation with our advanced tracking system. 
+                    Take progress photos and see measurable improvements in your facial 
+                    definition over time.</p>
+                </div>
+            </div>
+            
+            <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:user:registration' %}{% endif %}" 
+               class="iso-try-btn">Try Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- Section 7: Welcome to Future (Image seven) -->
+<section class="iso-welcome-future">
+    <div class="iso-welcome-container">
+        <h2>Welcome to the <span class="bold">Future of Facial Fitness.</span></h2>
+        <p>
+            Experience the Power of the ISO Metrik Method. The ISO Method represents a 
+            scientifically-backed approach designed to optimize every aspect of your facial 
+            training. Through advanced research and progressive overload techniques, we've 
+            developed a system that delivers measurable results while prioritizing your safety 
+            and long-term wellness.
+        </p>
+        <p>
+            Our platform seamlessly integrates personalized facial training plans, complementary 
+            progress tracking and expert guidance to ensure every workout is thoughtfully designed 
+            to support your fitness journey.
+        </p>
+        <p>
+            Results. Strengthen. Redefine. — with the ISO Metrik Method™.
+        </p>
+        <img src="{% static 'images/ISO Metrick Method Home Page.jpg' %}" alt="ISO Device Close-up">
+    </div>
+</section>
+
+<!-- Section 8: Process (Image eight) -->
+<section class="iso-process">
+    <div class="iso-process-container">
+        <h2>The Process, <span class="bold">The Science & The Effects</span></h2>
+        <p class="iso-process-subtitle">
+            When we start exercising, your body immediately starts utilizing energy. To make the 
+            body continue on our activity, our breathing rate increases and we need extra power 
+            from our muscles.
+        </p>
+        
+        <div class="iso-process-flow">
+            <div class="iso-process-step">
+                <h4>High-Level Consistent Anaerobic Contraction</h4>
+                <p>Through repetitive isometric exercises done overtime, facial muscles go 
+                through cellular respiration, with no rest. Facial muscles need more energy 
+                to function which initiates the process of hypertrophy over time</p>
+            </div>
+            <div class="iso-process-step">
+                <h4>Unfamiliar and High Levels of Tension</h4>
+                <p>High levels of contraction allows to stress, stretch the facial muscle to 
+                its extended physiological limits</p>
+            </div>
+            <div class="iso-process-step">
+                <h4>Metabolic Stress</h4>
+                <p>Unfamiliarity, tension, and no rest causes cellular swell. That cellular 
+                swell up strengthens overtime which increases our muscle mass and muscle strength. 
+                There are many important benefits to your body when training face facial muscles 
+                such as release human growth hormones and testosterone increase</p>
+            </div>
+        </div>
+        
+        <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:user:registration' %}{% endif %}" 
+           class="iso-journey-btn">Start My Journey Now</a>
+    </div>
+</section>
+
+<!-- Section 9: Solution & Testimonials (Image nine) -->
+<section class="iso-solution">
+    <div class="iso-solution-container">
+        <h2>Let's Know <span class="bold">The Solution</span></h2>
+        <p class="iso-solution-text">
+            Introducing the ISO Metrik Method – your complete solution for facial fitness. 
+            Combining advanced isometric exercises with cutting-edge tracking technology, 
+            our method helps you achieve visible results in just weeks. Join thousands who 
+            have transformed their appearance naturally.
+        </p>
+        
+        <div class="iso-solution-device">
+            <img src="{% static 'images/ISO Metrick Method Home Page.jpg' %}" alt="ISO Device">
+        </div>
+        
+        <div class="iso-testimonials">
+            <h3>What Our <span class="bold">Client's says?</span></h3>
+            
+            <div class="iso-testimonial-grid">
+                <div class="iso-testimonial-card">
+                    <div class="iso-testimonial-header">
+                        <div class="iso-testimonial-avatar"></div>
+                        <div class="iso-testimonial-info">
+                            <h5>Sarah M.</h5>
+                            <div class="iso-testimonial-rating">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>
+                        "I've been using the ISO Metrik device for 3 months and the results 
+                        are amazing! My face looks more defined and my skin feels tighter. 
+                        Highly recommend!"
+                    </p>
+                </div>
+                <div class="iso-testimonial-card">
+                    <div class="iso-testimonial-header">
+                        <div class="iso-testimonial-avatar"></div>
+                        <div class="iso-testimonial-info">
+                            <h5>John D.</h5>
+                            <div class="iso-testimonial-rating">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>
+                        "As a 45-year-old man, I was skeptical at first. But after consistent 
+                        use, I can see real improvements in my jawline and cheek definition. 
+                        The app makes it so easy to follow!"
+                    </p>
+                </div>
+                <div class="iso-testimonial-card">
+                    <div class="iso-testimonial-header">
+                        <div class="iso-testimonial-avatar"></div>
+                        <div class="iso-testimonial-info">
+                            <h5>Emma L.</h5>
+                            <div class="iso-testimonial-rating">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>
+                        "The tracking features are incredible! I love seeing my progress 
+                        over time. It keeps me motivated to continue my daily routine. 
+                        Best investment in my appearance!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 10: Meals & Progress (Image ten) -->
+<section class="iso-meals">
+    <div class="iso-meals-container">
+        <div class="iso-meals-grid">
+            <div class="iso-meals-content">
+                <h3>Plan Your <span class="bold">Meals Daily</span></h3>
+                <h4>Nourish Your Skin at Every Meal</h4>
+                <p>
+                    Nutrition plays a crucial role in skin health. Our app helps you plan balanced 
+                    meals that support your facial fitness goals. Track your daily nutrition intake, 
+                    discover skin-healthy recipes, and get personalized meal suggestions.
+                </p>
+                <p>
+                    Proper nutrition combined with regular facial exercises accelerates your results 
+                    and promotes overall wellness from the inside out.
+                </p>
+            </div>
+            <div class="iso-meals-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Meal Planning">
+            </div>
+        </div>
+        
+        <div class="iso-progress-grid">
+            <div class="iso-meals-image">
+                <img src="{% static 'images/phoneImg.jpg' %}" alt="Progress Tracking">
+            </div>
+            <div class="iso-progress-content">
+                <h3>Keep Track <span class="bold">of your Progress</span></h3>
+                <ul>
+                    <li>Our tracking stats help users to stay motivated and goal orientated</li>
+                    <li>Record and keep daily logs. Track your iso workout progress</li>
+                    <li>Store unlimited notes and get insights into your progress</li>
+                    <li>Upload photo gallery before and after of iso facial workouts. See 
+                    your work of art transformation</li>
+                    <li>Capture real time image with camera</li>
+                    <li>Built in timer to track each workout</li>
+                    <li>Set reminders to workout</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer CTA -->
+
+
+
+<section class="device-cost-section">
+    <div class="device-cost-container">
+        <div class="device-cost-content">
+            <h3>How Much Does The <span class="bold">ISO Device Cost?</span></h3>
+            <p>
+                The ISO Metrik Device program is available for $500 down and $167 per month. This comprehensive plan 
+                includes a full facial analysis, blood test, and either a CT or DEXA scan to assess bone and muscle structure. 
+                Alternatively, you can purchase the device outright for $699 and design your own personalized program.
+            </p>
+            <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:user:registration' %}{% endif %}" 
+               class="device-cost-btn">Order Now</a>
+        </div>
+        <div class="device-cost-image">
+            <img src="{% static 'images/ISO Metrick Method Home Page.jpg' %}" alt="ISO Device">
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <h2><span class="logo-bold">isa</span> metrik</h2>
+                    <p class="tagline">
+                        Revolutionary<br>
+                        Non-surgical Facial Device
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="Instagram">i</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                    </div>
+                </div>
+
+                <!-- Navigation Column -->
+                <div class="footer-nav">
+                    <h5>Navigation</h5>
+                    <a href="#">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Blog</a>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="footer-contact">
+                    <h5>Contact Us</h5>
+                    <p>Phone:</p>
+                    <p class="phone">1 (800) 555-222</p>
+                    
+                    <p>Email:</p>
+                    <p class="email">info@isometrik.com</p>
+                    
+                    <a href="#" class="provider-link">Find a Local Provider</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>COPYRIGHT © ISO METRIK 2022. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+{% endblock %}
