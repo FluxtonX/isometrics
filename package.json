@@ -19,7 +19,7 @@
     "masonry-layout": "^4.2.2"
   },
   "devDependencies": {
-    "@wger-project/react-components": "25.11.17",
+    "@wger-project/react-components": "25.11.22",
     "sass": "^1.94.1"
   },
   "scripts": {
