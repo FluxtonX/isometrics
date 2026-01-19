@@ -15,7 +15,7 @@
     "datatables.net-bs5": "^2.3.5",
     "devbridge-autocomplete": "^1.5.0",
     "htmx.org": "^2.0.8",
-    "jquery": "^3.7.1",
+    "jquery": "^4.0.0",
     "masonry-layout": "^4.2.2"
   },
   "devDependencies": {
@@ -23,7 +23,7 @@
     "sass": "^1.94.1"
   },
   "scripts": {
-    "build:css:sass": "sass wger/core/static/scss/main.scss wger/core/static/bootstrap-compiled.css"
+    "build:css:sass": "node init && sass wger/core/static/scss/main.scss wger/core/static/bootstrap-compiled.css"
   },
   "packageManager": "npm@10.5.0"
 }
