@@ -19,11 +19,11 @@
     "masonry-layout": "^4.2.2"
   },
   "devDependencies": {
-    "@wger-project/react-components": "25.11.17",
+    "@wger-project/react-components": "26.1.18",
     "sass": "^1.94.1"
   },
   "scripts": {
-    "build:css:sass": "sass wger/core/static/scss/main.scss wger/core/static/bootstrap-compiled.css"
+    "build:css:sass": "node init && sass wger/core/static/scss/main.scss wger/core/static/bootstrap-compiled.css"
   },
   "packageManager": "npm@10.5.0"
 }
